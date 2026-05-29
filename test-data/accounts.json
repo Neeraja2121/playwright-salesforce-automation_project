@@ -1,0 +1,14 @@
+
+[
+    {
+        "name": "TestAccount1",
+        "phone": "9876543210",
+        "website": "https://testaccount.com"
+    },
+    {
+        "name": "TestAccount2",
+        "phone": "9123456780",
+        "website": "https://automation.com"
+    }
+]
+
