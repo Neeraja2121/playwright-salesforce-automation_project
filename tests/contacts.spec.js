@@ -9,15 +9,15 @@ test('@smoke Contacts Test', async ({ page }) => {
 
     const app = new AppLauncherPage(page);
 
-    // DIRECTLY OPEN LIGHTNING HOME
+    // directly navigate to home page
 
     await page.goto('/lightning/page/home');
 
-    // OPEN SALES APP
+    //open sales app
 
     await app.openApp('Sales');
 
-    // VALIDATION
+    //validation
 
     await expect(page).toHaveURL(/lightning/);
 });

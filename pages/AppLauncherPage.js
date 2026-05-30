@@ -5,9 +5,9 @@ class AppLauncherPage {
         this.page = page;
 
         // FIXED LOCATOR
-        this.waffle = page.locator(
-            '//button[contains(@class,"slds-icon-waffle")]'
-        );
+       this.waffle = page.locator(
+      '//button[@title="App Launcher"]'
+      );
 
         this.search = page.locator(
             '//input[@placeholder="Search apps and items..."]'
@@ -19,7 +19,7 @@ class AppLauncherPage {
         // WAIT FOR PAGE FULLY LOAD
         await this.page.waitForLoadState('domcontentloaded');
 
-        await this.page.waitForTimeout(10000);
+        await this.page.waitForTimeout(5000);
 
         // WAIT FOR WAFFLE
         await this.waffle.waitFor({

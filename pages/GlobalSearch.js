@@ -4,7 +4,7 @@ class GlobalSearch {
 
         this.page = page;
 
-        // GLOBAL SEARCH BOX
+        // global search box
 
         this.searchBox = page.locator(
             'input[placeholder="Search Salesforce"]'
@@ -13,13 +13,13 @@ class GlobalSearch {
 
     async searchRecord(recordName) {
 
-        // WAIT FOR SEARCH BOX
+        // wait for search box
 
         await this.searchBox.waitFor({
             timeout: 60000
         });
 
-        // SEARCH RECORD
+        // search record
 
         await this.searchBox.fill(recordName);
 
@@ -27,7 +27,7 @@ class GlobalSearch {
 
         await this.page.waitForTimeout(5000);
 
-        // OPEN SEARCH RESULT
+        // open searched record
 
         await this.page.locator(
             `//a[contains(@title,"${recordName}")]`

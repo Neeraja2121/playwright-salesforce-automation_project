@@ -8,7 +8,7 @@ test('@smoke Global Search', async ({ page }) => {
 
     await page.waitForTimeout(20000);
 
-    // SEARCH ICON
+    // search icon
 
     const searchIcon = page.locator(
         'button[aria-label="Search"]'
@@ -18,7 +18,7 @@ test('@smoke Global Search', async ({ page }) => {
 
     await page.waitForTimeout(3000);
 
-    // SEARCH INPUT
+    // search input
 
     const searchInput = page.locator(
         'input[type="search"]'
@@ -30,7 +30,7 @@ test('@smoke Global Search', async ({ page }) => {
 
     await page.waitForTimeout(5000);
 
-    // VALIDATION
+    //validation
 
     await expect(page).toHaveURL(/one.app/);
 });

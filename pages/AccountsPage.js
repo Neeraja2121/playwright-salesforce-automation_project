@@ -4,9 +4,10 @@ class AccountsPage {
 
         this.page = page;
 
-        // BUTTONS
+        // buttons
 
-        this.newBtn = page.getByRole('button', {
+        this.newBtn = page.getByRole('button', 
+            {
             name: 'New'
         });
 
@@ -14,7 +15,7 @@ class AccountsPage {
             '//button[@name="SaveEdit"]'
         );
 
-        // FIELDS
+        // input fields
 
         this.accountName = page.locator(
             'input[name="Name"]'
@@ -28,7 +29,7 @@ class AccountsPage {
             'input[name="Website"]'
         );
 
-        // TOAST
+        //toast
 
         this.toast = page.locator(
             '.toastMessage'
@@ -65,23 +66,23 @@ class AccountsPage {
 
     async deleteAccount() {
 
-        // WAIT BEFORE DELETE
+        // wait before delete
 
         await this.page.waitForTimeout(5000);
 
-        // OPEN ACTION MENU
+        // open action menu
 
         await this.page.getByRole('button', {
             name: 'Show more actions'
         }).first().click();
 
-        // CLICK DELETE
+        // click delete
 
         await this.page.getByRole('menuitem', {
             name: 'Delete'
         }).click();
 
-        // CONFIRM DELETE
+        // confirm delete
 
         await this.page.getByRole('button', {
             name: 'Delete'

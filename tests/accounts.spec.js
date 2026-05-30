@@ -16,28 +16,28 @@ test('@regression Accounts CRUD', async ({ page }) => {
 
     const accName = DataFactory.generateAccountName();
 
-    // DIRECTLY OPEN ACCOUNTS PAGE
+    // directly navigate to accounts page
 
     await page.goto(
 'https://orgfarm-7622bf90dd-dev-ed.develop.lightning.force.com/lightning/o/Account/list'
 );
 
-    // WAIT FOR SALESFORCE TO LOAD
+    //wait for page to load
 
     await page.waitForTimeout(5000);
 
-    // CREATE ACCOUNT
+    //create account
 
     await accounts.createAccount(accName);
 
-    // VERIFY SUCCESS TOAST
+    //verify create toast
 
     await Assertions.verifyToast(
         accounts.toast,
         'Account'
     );
 
-    // VALIDATE ACCOUNT HEADER
+    //validate account creation
 
     const text = await record.validateRecord(accName);
 
@@ -45,11 +45,11 @@ test('@regression Accounts CRUD', async ({ page }) => {
 
    
 
-    // DELETE ACCOUNT
+    //delete account
 
     await accounts.deleteAccount();
 
-    // VERIFY DELETE TOAST
+    //verify delete toast
 
     await Assertions.verifyToast(
         accounts.toast,
